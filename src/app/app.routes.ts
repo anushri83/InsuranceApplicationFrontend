@@ -6,7 +6,7 @@ import { NotFoundPage } from './not-found-page/not-found-page';
 
 export const routes: Routes = [
   // 1. If the URL is empty (http://localhost:4200), automatically send them to /login
-  { path: '', redirectTo: 'registration', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
   
   //  Define the route for our login screen
   { path: 'login', component: Login },
