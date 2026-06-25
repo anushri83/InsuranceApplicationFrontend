@@ -1,8 +1,12 @@
 import { Routes } from '@angular/router';
 import { Login } from './login/login';
 import { Home } from './home/home';
+import { AdminDashboard } from './admin-dashboard/admin-dashboard';
+import { AgentDashboard } from './agent-dashboard/agent-dashboard';
+import { CustomerDashboard } from './customer-dashboard/customer-dashboard'
 import { Registration } from './registration/registration';
 import { NotFoundPage } from './not-found-page/not-found-page';
+import {authGuard } from './guards/auth-guard'
 
 export const routes: Routes = [
   // 1. If the URL is empty (http://localhost:4200), automatically send them to /login
@@ -13,7 +17,24 @@ export const routes: Routes = [
   { path: 'home', component: Home },
   { path: 'registration', component: Registration },
   { path: 'notFound', component: NotFoundPage },
-
+  {
+    path: 'admin-dashboard',
+    component: AdminDashboard,
+    canActivate: [authGuard],
+    data: { roles: ['Admin'] } // Only allows users with a C# role matching "Admin"
+  },
+  {
+    path: 'agent-dashboard',
+    component: AgentDashboard,
+    canActivate: [authGuard],
+    data: { roles: ['Agent'] } // Only allows users with a C# role matching "Agent"
+  },
+  {
+    path: 'customer-dashboard',
+    component: CustomerDashboard,
+    canActivate: [authGuard],
+    data: { roles: ['Customer'] } // Only allows users with a C# role matching "Customer"
+  },
 
   //if any routes goes wrong or not found
   { path: '**', component: NotFoundPage }
