@@ -3,11 +3,12 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { NgForm, FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Authentication, LoginRequestDto } from '../services/authentication'
+import { RouterLink } from '@angular/router';
+import { Authentication, LoginRequestDto } from '../services/authentication.service'
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, FormsModule, HttpClientModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

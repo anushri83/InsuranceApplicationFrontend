@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,10 +6,8 @@
   <title>Registration</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-
-  </style>
 </head>
+
 <body class="bg-light">
 
   <div class="container py-5">
@@ -27,33 +24,79 @@
             <!-- User Type Selection -->
             <div class="mb-4">
               <label class="form-label">Register As</label>
-              <select class="form-select" id="userType" onchange="showForm()">
+              <select class="form-select" [(ngModel)]="userType" name="userType">
                 <option value="">Select User Type</option>
                 <option value="admin">Admin</option>
                 <option value="agent">Agent</option>
                 <option value="customer">Customer</option>
               </select>
+
             </div>
 
-            <!-- ADMIN FORM -->
-            <form id="adminForm" class="hidden">
+            <!-- ADMIN FORM (Reactive) -->
+            <form [formGroup]="adminForm" (ngSubmit)="OnAdminSubmit()" id="adminForm" *ngIf="userType === 'admin'">
 
-              <h4 class="mb-3">Admin Registration</h4>
+              <h4 class="mb-4">Admin Registration</h4>
 
-              <div class="mb-3">
-                <label for="adminName" class="form-label">Name</label>
-                <input type="text" id="adminName" name="name" class="form-control" required>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Name</label>
+                  <input type="text" formControlName="name" class="form-control" required>
+                </div>
 
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" formControlName="email" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" formControlName="password" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" formControlName="phoneNumber" class="form-control" required>
+                </div>
               </div>
 
               <div class="mb-3">
-                <label for="adminEmail" class="form-label">Email</label>
-                <input type="email" id="adminEmail" name="email" class="form-control" required>
+                <label class="form-label">Gender</label>
+                <select formControlName="gender" class="form-select" required>
+                  <option value="">Select Gender</option>
+                  <option value="1">Male</option>
+                  <option value="2">Female</option>
+                  <option value="3">Other</option>
+                </select>
               </div>
 
               <div class="mb-3">
-                <label for="adminPassword" class="form-label">Password</label>
-                <input type="password" id="adminPassword" name="password" class="form-control" required>
+                <label class="form-label">Aadhaar Number</label>
+                <input type="text" formControlName="aadhaarNumber" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Address Line 1</label>
+                <input type="text" formControlName="addressLine1" class="form-control" required>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">City</label>
+                  <input type="text" formControlName="city" class="form-control" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">State</label>
+                  <input type="text" formControlName="state" class="form-control" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Pincode</label>
+                  <input type="text" formControlName="pincode" class="form-control" required>
+                </div>
               </div>
 
               <button type="submit" class="btn btn-primary w-100">
@@ -63,145 +106,406 @@
             </form>
 
             <!-- AGENT FORM -->
-            <form id="agentForm" class="hidden">
+            <form [formGroup]="agentForm" (ngSubmit)="OnAgentSubmit()" id="agentForm" *ngIf="userType === 'agent'">
 
-              <h4 class="mb-3">Agent Registration</h4>
+              <h4 class="mb-4 text-success">Agent Registration</h4>
 
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="agentName" class="form-label">Name</label>
-                  <input type="text" id="agentName" name="name" class="form-control" required>
+              <div class="card mb-4">
+                <div class="card-header bg-light">
+                  <strong>Personal Information</strong>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                  <label for="agentEmail" class="form-label">Email</label>
-                  <input type="email" id="agentEmail" name="email" class="form-control" required>
+                <div class="card-body">
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="agentName" class="form-label">Full Name</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentName"
+                             formControlName="name"
+                             maxlength="100"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentEmail" class="form-label">Email Address</label>
+                      <input type="email"
+                             class="form-control"
+                             id="agentEmail"
+                             formControlName="email"
+                             required>
+                    </div>
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentPassword" class="form-label">Password</label>
+                      <input type="password"
+                             class="form-control"
+                             id="agentPassword"
+                             formControlName="password"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentPhone" class="form-label">Phone Number</label>
+                      <input type="tel"
+                             class="form-control"
+                             id="agentPhone"
+                             formControlName="phoneNumber"
+                             required>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentGender" class="form-label">Gender</label>
+                      <select class="form-select"
+                              id="agentGender"
+                              formControlName="gender"
+                              required>
+
+                        <option value="">Select Gender</option>
+                        <option value="1">Male</option>
+                        <option value="2">Female</option>
+                        <option value="3">Other</option>
+
+                      </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentAadhaar" class="form-label">Aadhaar Number</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentAadhaar"
+                             formControlName="aadhaarNumber"
+                             maxlength="12"
+                             required>
+                    </div>
+
+                  </div>
+
                 </div>
               </div>
 
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="agentPassword" class="form-label">Password</label>
-                  <input type="password" id="agentPassword" name="password" class="form-control" required>
+              <div class="card mb-4">
+
+                <div class="card-header bg-light">
+                  <strong>Address Information</strong>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                  <label for="agentPhone" class="form-label">Phone Number</label>
-                  <input type="tel" id="agentPhone" name="phoneNumber" class="form-control" required>
+                <div class="card-body">
+
+                  <div class="mb-3">
+                    <label for="agentAddress" class="form-label">Address Line 1</label>
+                    <input type="text"
+                           class="form-control"
+                           id="agentAddress"
+                           formControlName="addressLine1"
+                           required>
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                      <label for="agentCity" class="form-label">City</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentCity"
+                             formControlName="city"
+                             required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                      <label for="agentState" class="form-label">State</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentState"
+                             formControlName="state"
+                             required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                      <label for="agentPincode" class="form-label">Pincode</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentPincode"
+                             formControlName="pincode"
+                             required>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="card mb-4">
+
+                <div class="card-header bg-light">
+                  <strong>Bank Information</strong>
+                </div>
+
+                <div class="card-body">
+
+                  <div class="mb-3">
+                    <label for="agentBankName" class="form-label">Bank Name</label>
+                    <input type="text"
+                           class="form-control"
+                           id="agentBankName"
+                           formControlName="bankName"
+                           required>
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentAccountNumber" class="form-label">Account Number</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentAccountNumber"
+                             formControlName="accountNumber"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="agentIFSC" class="form-label">IFSC Code</label>
+                      <input type="text"
+                             class="form-control"
+                             id="agentIFSC"
+                             formControlName="ifscCode"
+                             required>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="mb-3">
-                <label for="agentAddress" class="form-label">Address Line 1</label>
-                <input type="text" id="agentAddress" name="addressLine1" class="form-control" required>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-success btn-lg">
+                  Register Agent
+                </button>
               </div>
-
-              <div class="row">
-                <div class="col-md-4 mb-3">
-                  <label for="agentCity" class="form-label">City</label>
-                  <input type="text" id="agentCity" name="city" class="form-control" required>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                  <label for="agentState" class="form-label">State</label>
-                  <input type="text" id="agentState" name="state" class="form-control" required>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                  <label for="agentPincode" class="form-label">Pincode</label>
-                  <input type="text" id="agentPincode" name="pincode" class="form-control" required>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-success w-100">
-                Register Agent
-              </button>
 
             </form>
 
+
             <!-- CUSTOMER FORM -->
-            <form id="customerForm" class="hidden">
+     
+            <form [formGroup]="customerForm" (ngSubmit)="OnCustomerSubmit()" id="customerForm"  *ngIf ="userType === 'customer'">
 
-              <h4 class="mb-3">Customer Registration</h4>
+              <h4 class="mb-4 text-warning">Customer Registration</h4>
 
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="customerName" class="form-label">Name</label>
-                  <input type="text" id="customerName" name="name" class="form-control" required>
+              <div class="card mb-4">
+                <div class="card-header bg-light">
+                  <strong>Personal Information</strong>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                  <label for="customerEmail" class="form-label">Email</label>
-                  <input type="email" id="customerEmail" name="email" class="form-control" required>
+                <div class="card-body">
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerName" class="form-label">Full Name</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerName"
+                             formControlName="name"
+                             maxlength="100"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerEmail" class="form-label">Email Address</label>
+                      <input type="email"
+                             class="form-control"
+                             id="customerEmail"
+                             formControlName="email"
+                             required>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerPassword" class="form-label">Password</label>
+                      <input type="password"
+                             class="form-control"
+                             id="customerPassword"
+                             formControlName="password"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerPhone" class="form-label">Phone Number</label>
+                      <input type="tel"
+                             class="form-control"
+                             id="customerPhone"
+                             formControlName="phoneNumber"
+                             required>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerDOB" class="form-label">Date of Birth</label>
+                      <input type="date"
+                             class="form-control"
+                             id="customerDOB"
+                             formControlName="dateOfBirth"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerGender" class="form-label">Gender</label>
+                      <select class="form-select"
+                              id="customerGender"
+                              formControlName="gender"
+                              required>
+
+                        <option value="">Select Gender</option>
+                        <option value="1">Male</option>
+                        <option value="2">Female</option>
+                        <option value="3">Other</option>
+
+                      </select>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerAadhaar" class="form-label">Aadhaar Number</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerAadhaar"
+                             formControlName="aadhaarNumber"
+                             maxlength="12"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerPAN" class="form-label">PAN Number</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerPAN"
+                             name="panNumber"
+                             required>
+                    </div>
+
+                  </div>
+
                 </div>
               </div>
 
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="customerPassword" class="form-label">Password</label>
-                  <input type="password" id="customerPassword" name="password" class="form-control" required>
+              <div class="card mb-4">
+
+                <div class="card-header bg-light">
+                  <strong>Address Information</strong>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                  <label for="customerPhone" class="form-label">Phone Number</label>
-                  <input type="tel" id="customerPhone" name="phoneNumber" class="form-control" required>
+                <div class="card-body">
+
+                  <div class="mb-3">
+                    <label for="customerAddress" class="form-label">Address Line 1</label>
+                      <input type="text"
+                           class="form-control"
+                           id="customerAddress"
+                           formControlName="addressLine1"
+                           required>
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                      <label for="customerCity" class="form-label">City</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerCity"
+                             formControlName="city"
+                             required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                      <label for="customerState" class="form-label">State</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerState"
+                             formControlName="state"
+                             required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                      <label for="customerPincode" class="form-label">Pincode</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerPincode"
+                             formControlName="pincode"
+                             required>
+                    </div>
+
+                  </div>
+
                 </div>
+
               </div>
 
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="customerDob" class="form-label">Date Of Birth</label>
-                  <input type="date" id="customerDob" name="dateOfBirth" class="form-control" required>
+              <!-- Bank Information -->
+              <div class="card mb-4">
+
+                <div class="card-header bg-light">
+                  <strong>Bank Information</strong>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                  <label for="customerGender" class="form-label">Gender</label>
-                  <select id="customerGender" name="gender" class="form-select" required>
-                    <option value="">Select Gender</option>
-                    <option value="1">Male</option>
-                    <option value="2">Female</option>
-                    <option value="3">Other</option>
-                  </select>
+                <div class="card-body">
+
+                  <div class="mb-3">
+                    <label for="customerBankName" class="form-label">Bank Name</label>
+                    <input type="text"
+                           class="form-control"
+                           id="customerBankName"
+                           formControlName="bankName"
+                           required>
+                  </div>
+
+                  <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerAccountNumber" class="form-label">Account Number</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerAccountNumber"
+                             formControlName="accountNumber"
+                             required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label for="customerIFSC" class="form-label">IFSC Code</label>
+                      <input type="text"
+                             class="form-control"
+                             id="customerIFSC"
+                             formControlName="ifscCode"
+                             required>
+                    </div>
+
+                  </div>
+
                 </div>
+
               </div>
 
-              <div class="row">
-                <div class="col-md-6 mb-3">
-                  <label for="customerAadhaar" class="form-label">Aadhaar Number</label>
-                  <input type="text" id="customerAadhaar" name="aadhaarNumber" class="form-control" required>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                  <label for="customerPan" class="form-label">PAN Number</label>
-                  <input type="text" id="customerPan" name="panNumber" class="form-control" required>
-                </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-warning btn-lg">
+                  Register Customer
+                </button>
               </div>
-
-              <div class="mb-3">
-                <label for="customerAddress" class="form-label">Address Line 1</label>
-                <input type="text" id="customerAddress" name="addressLine1" class="form-control" required>
-              </div>
-
-              <div class="row">
-                <div class="col-md-4 mb-3">
-                  <label for="customerCity" class="form-label">City</label>
-                  <input type="text" id="customerCity" name="city" class="form-control" required>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                  <label for="customerState" class="form-label">State</label>
-                  <input type="text" id="customerState" name="state" class="form-control" required>
-                </div>
-
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Pincode</label>
-                  <input type="text" class="form-control" required>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-warning w-100">
-                Register Customer
-              </button>
 
             </form>
 
@@ -211,32 +515,8 @@
       </div>
     </div>
   </div>
-
-  <script>
-  function showForm() {
-
-    // Hide all forms first
-    document.getElementById("adminForm").classList.add("hidden");
-    document.getElementById("agentForm").classList.add("hidden");
-    document.getElementById("customerForm").classList.add("hidden");
-
-    let userType = document.getElementById("userType").value;
-
-    if (userType === "admin") {
-      document.getElementById("adminForm").classList.remove("hidden");
-    }
-    else if (userType === "agent") {
-      document.getElementById("agentForm").classList.remove("hidden");
-    }
-    else if (userType === "customer") {
-      document.getElementById("customerForm").classList.remove("hidden");
-    }
-  }
-</script>
-
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
-```

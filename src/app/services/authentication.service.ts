@@ -17,12 +17,38 @@ export interface LoginResponseDto {
   expiration: string;
 }
 
+export interface ResetPasswordRequestDto {
+  Email: string;
+  OTP: string;
+  NewPassword: string;
+}
+
 @Injectable({ 
   providedIn: 'root'
 })
 export class Authentication {
   private loginURL = 'https://localhost:7246/api/Auth/login';
+  private userURL = 'https://localhost:7246/api/User';
   constructor(private http: HttpClient) { }
+
+  requestPasswordReset(email: string): Observable<string> {
+    return this.http.post<string>(`${this.userURL}/forgot-password`, null, {
+      params: { Email: email },
+    });
+  }
+
+  verifyPasswordResetOtp(email: string, otp: string): Observable<string> {
+    return this.http.post<string>(`${this.userURL}/verify-reset-otp`, { Email: email, OTP: otp });
+  }
+
+  resetPassword(email: string, otp: string, newPassword: string): Observable<string> {
+    const request: ResetPasswordRequestDto = {
+      Email: email,
+      OTP: otp,
+      NewPassword: newPassword,
+    };
+    return this.http.post<string>(`${this.userURL}/reset-password`, request);
+  }
 
   login(loginData: any): Observable<LoginResponseDto> 
   {

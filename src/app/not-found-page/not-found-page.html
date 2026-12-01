@@ -1,1 +1,33 @@
-<p>not-found-page works!</p>
+<main class="not-found-page">
+  <section class="not-found-card" aria-labelledby="not-found-title">
+    <div class="not-found-content">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Page not found</p>
+      <h1 id="not-found-title">Looks like this page took a wrong turn.</h1>
+      <p class="description">
+        The page you’re looking for may have moved, or the address might be incorrect.
+        Let’s get you back on track.
+      </p>
+
+      <div class="actions">
+        <a class="button button-primary" href="/home">Back to home</a>
+        <a class="button button-secondary" href="/login">Sign in</a>
+      </div>
+
+      <p class="help-text">If you think something is missing, please try again later.</p>
+    </div>
+
+    <div class="not-found-illustration" aria-hidden="true">
+      <div class="illustration-orbit"></div>
+      <span class="error-code">404</span>
+      <div class="shield-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6L52 14V29C52 42 43.5 53 32 58C20.5 53 12 42 12 29V14L32 6Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+          <path d="M23 32L29 38L42 25" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="illustration-caption">We’ll help you find your way</span>
+    </div>
+  </section>
+
+  <footer class="page-footer">Insurance Portal <span aria-hidden="true">·</span> Here to help you move forward</footer>
+</main>
